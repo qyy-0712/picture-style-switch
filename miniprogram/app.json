@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/create/index",
+    "pages/history/index",
+    "pages/result/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI 风格转换",
+    "navigationBarBackgroundColor": "#f7f7fb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f7fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8b8b99",
+    "selectedColor": "#6558d3",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/create/index",
+        "text": "创作"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "历史"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "analyze-image",
+  "version": "1.0.0",
+  "description": "使用 GLM-4.6V 分析原图和可选参考图",
+  "main": "index.js",
+  "scripts": {
+    "check": "node --check index.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "wx-server-sdk": "4.0.2"
+  }
+}

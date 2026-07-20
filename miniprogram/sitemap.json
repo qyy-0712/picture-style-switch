@@ -1,0 +1,9 @@
+{
+  "desc": "AI 图片风格转换小程序页面索引规则",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

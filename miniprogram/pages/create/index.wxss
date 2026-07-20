@@ -1,0 +1,158 @@
+.create-page {
+  padding-bottom: 56rpx;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  padding: 36rpx 4rpx 52rpx;
+}
+
+.eyebrow {
+  color: #6b5ed4;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.title {
+  margin-top: 14rpx;
+  font-size: 52rpx;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 14rpx;
+  color: #7c7b88;
+  font-size: 27rpx;
+}
+
+.section {
+  margin-bottom: 42rpx;
+}
+
+.section-title {
+  margin: 0 4rpx 20rpx;
+  font-size: 29rpx;
+  font-weight: 650;
+}
+
+.upload-grid {
+  display: flex;
+  gap: 20rpx;
+}
+
+.upload-card {
+  position: relative;
+  flex: 1;
+  height: 330rpx;
+  overflow: hidden;
+}
+
+.upload-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  height: 100%;
+}
+
+.plus {
+  color: #6759d3;
+  font-size: 56rpx;
+  font-weight: 300;
+}
+
+.upload-label {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.upload-hint {
+  margin-top: 8rpx;
+  color: #9a99a5;
+  font-size: 22rpx;
+}
+
+.upload-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.remove {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(20, 19, 28, 0.62);
+  font-size: 35rpx;
+}
+
+.presets {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.preset-row {
+  display: inline-flex;
+  gap: 16rpx;
+  padding: 2rpx 4rpx 8rpx;
+}
+
+.preset {
+  padding: 20rpx 28rpx;
+  border: 1rpx solid #e4e2eb;
+  border-radius: 999rpx;
+  color: #666572;
+  background: #ffffff;
+  font-size: 25rpx;
+}
+
+.preset-active {
+  border-color: #6b5ed4;
+  color: #5b4dc8;
+  background: #eeecff;
+}
+
+.prompt-box {
+  position: relative;
+  padding: 26rpx 28rpx 52rpx;
+}
+
+.prompt-box textarea {
+  width: 100%;
+  height: 180rpx;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+
+.placeholder {
+  color: #aaa9b5;
+}
+
+.counter {
+  position: absolute;
+  right: 26rpx;
+  bottom: 20rpx;
+  color: #aaa9b5;
+  font-size: 22rpx;
+}
+
+.submit {
+  margin-top: 14rpx;
+}
+
+.privacy-tip {
+  margin-top: 22rpx;
+  color: #aaa9b5;
+  text-align: center;
+  font-size: 21rpx;
+}

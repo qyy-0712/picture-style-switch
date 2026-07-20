@@ -1,0 +1,17 @@
+{
+  "name": "imagetransform",
+  "version": "1.0.0",
+  "description": "AI 图片风格转换任务云函数",
+  "main": "index.js",
+  "scripts": {
+    "check": "node --check index.js && node --check provider.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "wx-server-sdk": "4.0.2"
+  }
+}

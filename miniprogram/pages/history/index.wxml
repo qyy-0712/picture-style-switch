@@ -1,0 +1,39 @@
+<view class="page history-page">
+  <view class="header">
+    <text class="header-title">我的创作</text>
+    <text class="header-subtitle">每一次风格探索都保存在这里</text>
+  </view>
+
+  <view wx:if="{{jobs.length}}" class="job-list">
+    <view
+      wx:for="{{jobs}}"
+      wx:key="_id"
+      class="job-card card"
+      bindtap="openJob"
+      data-id="{{item._id}}"
+    >
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="job-content">
+        <view class="job-top">
+          <text class="job-prompt">{{item.displayPrompt}}</text>
+          <text class="status status-{{item.status}}">{{item.statusText}}</text>
+        </view>
+        <text class="job-time">{{item.displayTime}}</text>
+      </view>
+    </view>
+
+    <view class="load-tip">
+      <text wx:if="{{loading}}">正在加载…</text>
+      <text wx:elif="{{!hasMore}}">没有更多记录了</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{initialized && !loading}}" class="empty empty-state">
+    <text class="empty-symbol">◇</text>
+    <text class="empty-title">还没有创作记录</text>
+    <text class="empty-subtitle">上传两张图片，开始第一次风格探索</text>
+    <button class="primary-button empty-button" bindtap="createNew">开始创作</button>
+  </view>
+
+  <view wx:else class="empty">正在加载…</view>
+</view>

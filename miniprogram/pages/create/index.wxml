@@ -1,0 +1,70 @@
+<view class="page create-page">
+  <view class="hero">
+    <text class="eyebrow">AI IMAGE STUDIO</text>
+    <text class="title">把灵感变成你的风格</text>
+    <text class="subtitle">上传原图，按需添加参考图并描述想要的效果</text>
+  </view>
+
+  <view class="section">
+    <view class="section-title">1. 添加图片</view>
+    <view class="upload-grid">
+      <view class="upload-card card">
+        <block wx:if="{{sourceFile}}">
+          <image class="upload-preview" src="{{sourceFile.tempFilePath}}" mode="aspectFill" bindtap="chooseImage" data-kind="source" />
+          <view class="remove" catchtap="removeImage" data-kind="source">×</view>
+        </block>
+        <view wx:else class="upload-empty" bindtap="chooseImage" data-kind="source">
+          <text class="plus">＋</text>
+          <text class="upload-label">上传原图</text>
+          <text class="upload-hint">人物或物品主体</text>
+        </view>
+      </view>
+
+      <view class="upload-card card">
+        <block wx:if="{{referenceFile}}">
+          <image class="upload-preview" src="{{referenceFile.tempFilePath}}" mode="aspectFill" bindtap="chooseImage" data-kind="reference" />
+          <view class="remove" catchtap="removeImage" data-kind="reference">×</view>
+        </block>
+        <view wx:else class="upload-empty" bindtap="chooseImage" data-kind="reference">
+          <text class="plus">＋</text>
+          <text class="upload-label">参考图（可选）</text>
+          <text class="upload-hint">用于参考构图、色彩或画风</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">2. 选择风格</view>
+    <scroll-view class="presets" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="preset-row">
+        <view
+          wx:for="{{presets}}"
+          wx:key="*this"
+          class="preset {{selectedPreset === item ? 'preset-active' : ''}}"
+          bindtap="selectPreset"
+          data-value="{{item}}"
+        >{{item}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">3. 描述转换要求</view>
+    <view class="prompt-box card">
+      <textarea
+        value="{{prompt}}"
+        maxlength="500"
+        placeholder="例如：保留人物五官与姿势，使用参考图的柔和配色和油画笔触…"
+        placeholder-class="placeholder"
+        bindinput="onPromptInput"
+      />
+      <text class="counter">{{prompt.length}} / 500</text>
+    </view>
+  </view>
+
+  <button class="primary-button submit" disabled="{{submitting}}" loading="{{submitting}}" bindtap="submit">
+    {{submitting ? progressText : '开始生成'}}
+  </button>
+  <view class="privacy-tip">上传即表示你拥有图片的使用权，请勿上传违法违规内容</view>
+</view>

@@ -1,0 +1,152 @@
+.result-page {
+  padding-bottom: 60rpx;
+}
+
+.status-panel {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 48rpx 0 38rpx;
+  text-align: center;
+}
+
+.status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  color: #6658d3;
+  background: #e9e6ff;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.status-success {
+  color: #25845e;
+  background: #e1f5eb;
+}
+
+.spinner {
+  animation: rotate 1.1s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.status-title {
+  margin-top: 22rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.status-subtitle,
+.error-message {
+  margin-top: 12rpx;
+  color: #888793;
+  font-size: 24rpx;
+}
+
+.error-message {
+  color: #bd4a4a;
+}
+
+.generating,
+.result-card {
+  overflow: hidden;
+}
+
+.generating {
+  padding: 24rpx;
+}
+
+.skeleton {
+  border-radius: 16rpx;
+  background: linear-gradient(90deg, #eeedf3, #f8f8fb, #eeedf3);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.image-skeleton {
+  height: 660rpx;
+}
+
+.line-skeleton {
+  width: 75%;
+  height: 28rpx;
+  margin-top: 28rpx;
+}
+
+.short-skeleton {
+  width: 42%;
+  height: 24rpx;
+  margin: 18rpx 0 8rpx;
+}
+
+.result-image {
+  display: block;
+  width: 100%;
+  min-height: 420rpx;
+  background: #eeedf3;
+}
+
+.preview-tip {
+  padding: 20rpx;
+  color: #898894;
+  text-align: center;
+  font-size: 23rpx;
+}
+
+.detail {
+  margin-top: 24rpx;
+  padding: 28rpx;
+}
+
+.detail-label {
+  display: block;
+  color: #92919d;
+  font-size: 23rpx;
+}
+
+.detail-value {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.source-row {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.source-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  color: #777683;
+  font-size: 23rpx;
+}
+
+.source-item image {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 14rpx;
+}
+
+.action-button {
+  margin-top: 24rpx;
+}
+
+.failed-actions {
+  margin-top: 40rpx;
+}

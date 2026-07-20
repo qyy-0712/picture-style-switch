@@ -1,0 +1,48 @@
+<view class="page result-page">
+  <view class="status-panel">
+    <view class="status-icon {{job.status === 'succeeded' ? 'status-success' : ''}}">
+      <text wx:if="{{loading}}" class="spinner">◌</text>
+      <text wx:elif="{{job.status === 'succeeded'}}">✓</text>
+      <text wx:else>!</text>
+    </view>
+    <text class="status-title">{{statusText}}</text>
+    <text wx:if="{{loading}}" class="status-subtitle">通常需要几秒到几分钟，请保持页面开启</text>
+    <text wx:if="{{errorMessage}}" class="error-message">{{errorMessage}}</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="generating card">
+    <view class="skeleton image-skeleton"></view>
+    <view class="skeleton line-skeleton"></view>
+    <view class="skeleton short-skeleton"></view>
+  </view>
+
+  <view wx:elif="{{job.status === 'succeeded'}}">
+    <view class="result-card card" bindtap="previewResult">
+      <image class="result-image" src="{{job.outputFileID}}" mode="widthFix" />
+      <view class="preview-tip">点击查看大图</view>
+    </view>
+
+    <view class="detail card">
+      <text class="detail-label">转换要求</text>
+      <text class="detail-value">{{job.displayPrompt}}</text>
+      <view class="source-row">
+        <view class="source-item">
+          <image src="{{job.sourceFileID}}" mode="aspectFill" />
+          <text>原图</text>
+        </view>
+        <view wx:if="{{job.referenceFileID}}" class="source-item">
+          <image src="{{job.referenceFileID}}" mode="aspectFill" />
+          <text>参考图</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="primary-button action-button" loading="{{saving}}" bindtap="saveResult">保存到相册</button>
+    <button class="secondary-button action-button" bindtap="retry">再创作一张</button>
+  </view>
+
+  <view wx:elif="{{errorMessage}}" class="failed-actions">
+    <button class="primary-button action-button" bindtap="retry">返回重新创作</button>
+    <button class="secondary-button action-button" bindtap="openHistory">查看历史记录</button>
+  </view>
+</view>
